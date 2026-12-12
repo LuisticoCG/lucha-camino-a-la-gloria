@@ -5,6 +5,8 @@ const STUDIO_NAME: String = "Luístico Game Studios"
 
 @export var player_data: FighterData
 @export var rival_data: FighterData
+@onready var player_fighter: Fighter = $PlayerFighter
+@onready var rival_fighter: Fighter = $RivalFighter
 
 
 func _ready() -> void:
@@ -14,8 +16,23 @@ func _ready() -> void:
 		push_error("Main: assign player_data and rival_data in the Inspector.")
 		return
 
-	_print_fighter(player_data)
-	_print_fighter(rival_data)
+	player_fighter.setup(player_data)
+	rival_fighter.setup(rival_data)
+	_run_quick_test()
+
+
+func _run_quick_test() -> void:
+	var chop: MoveData = player_data.moves[0]
+	print(player_fighter.get_status())
+	print(rival_fighter.get_status())
+
+	if player_fighter.can_use(chop):
+		player_fighter.spend_stamina(chop.stamina_cost)
+		rival_fighter.take_damage(chop.base_damage)
+
+	print("--- After %s ---" % chop.move_name)
+	print(player_fighter.get_status())
+	print(rival_fighter.get_status())
 
 
 func _print_fighter(data: FighterData) -> void:

@@ -1,0 +1,38 @@
+class_name Fighter
+extends Node2D
+## Un luchador en el ring. Guarda el estado que cambia durante la pelea.
+
+var data: FighterData
+var current_health: int = 0
+var current_stamina: int = 0
+
+
+func setup(fighter_data: FighterData) -> void:
+	if fighter_data == null:
+		push_error("Fighter.setup: fighter_data is null.")
+		return
+	data = fighter_data
+	current_health = data.max_health
+	current_stamina = data.max_stamina
+
+
+func take_damage(amount: int) -> void:
+	if amount < 0:
+		push_warning("Fighter.take_damage: negative amount ignored.")
+		return
+	current_health = clampi(current_health - amount, 0, data.max_health)
+
+
+func can_use(move: MoveData) -> bool:
+	return current_stamina >= move.stamina_cost
+
+
+func spend_stamina(amount: int) -> void:
+	current_stamina = clampi(current_stamina - amount, 0, data.max_stamina)
+
+
+func get_status() -> String:
+	return "%s | HP %d/%d | STA %d/%d" % [
+		data.fighter_name, current_health, data.max_health,
+		current_stamina, data.max_stamina
+	]

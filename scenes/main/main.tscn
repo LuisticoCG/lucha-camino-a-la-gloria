@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b7wwuw0s6urm7"]
+
+[ext_resource type="Script" uid="uid://cbudl1vq3p1ji" path="res://scenes/main/main.gd" id="1_ig7tw"]
+[ext_resource type="Resource" uid="uid://x6fkf06rbaat" path="res://data/fighter/player_fighter.tres" id="2_h2yge"]
+[ext_resource type="Resource" uid="uid://bm2kgsabwchyr" path="res://data/fighter/rival_fighter.tres" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://d3207ocseu3rq" path="res://scenes/fighter/fighter.tscn" id="4_l3cfh"]
+
+[node name="Main" type="Node2D" unique_id=1739527937]
+script = ExtResource("1_ig7tw")
+player_data = ExtResource("2_h2yge")
+rival_data = ExtResource("3_1bvp3")
+
+[node name="Label" type="Label" parent="." unique_id=1836351417]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "LUCHA
+"
+
+[node name="PlayerFighter" parent="." unique_id=277699438 instance=ExtResource("4_l3cfh")]
+position = Vector2(200, 280)
+
+[node name="RivalFighter" parent="." unique_id=1070998496 instance=ExtResource("4_l3cfh")]
+position = Vector2(440, 280)
