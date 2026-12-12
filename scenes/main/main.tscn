@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cbudl1vq3p1ji" path="res://scenes/main/main.gd" id="1_ig7tw"]
 [ext_resource type="Resource" uid="uid://x6fkf06rbaat" path="res://data/fighter/player_fighter.tres" id="2_h2yge"]
 [ext_resource type="Resource" uid="uid://bm2kgsabwchyr" path="res://data/fighter/rival_fighter.tres" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://nces1uat5kxl" path="res://scenes/ui/fighter_hud.tscn" id="4_6q06x"]
 [ext_resource type="PackedScene" uid="uid://d3207ocseu3rq" path="res://scenes/fighter/fighter.tscn" id="4_l3cfh"]
 
 [node name="Main" type="Node2D" unique_id=1739527937]
@@ -10,14 +11,22 @@ script = ExtResource("1_ig7tw")
 player_data = ExtResource("2_h2yge")
 rival_data = ExtResource("3_1bvp3")
 
-[node name="Label" type="Label" parent="." unique_id=1836351417]
-offset_right = 40.0
-offset_bottom = 23.0
-text = "LUCHA
-"
+[node name="RivalHUD" parent="." unique_id=1016878292 instance=ExtResource("4_6q06x")]
+offset_left = 464.0
+offset_top = 16.0
+offset_right = 624.0
+offset_bottom = 63.0
+
+[node name="PlayerHUD" parent="." unique_id=2050436370 instance=ExtResource("4_6q06x")]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 176.0
+offset_bottom = 63.0
 
 [node name="PlayerFighter" parent="." unique_id=277699438 instance=ExtResource("4_l3cfh")]
+modulate = Color(0.06666667, 0.99607843, 0.05882353, 1)
 position = Vector2(200, 280)
 
 [node name="RivalFighter" parent="." unique_id=1070998496 instance=ExtResource("4_l3cfh")]
+modulate = Color(0.90588236, 0.050980393, 0.043137256, 1)
 position = Vector2(440, 280)

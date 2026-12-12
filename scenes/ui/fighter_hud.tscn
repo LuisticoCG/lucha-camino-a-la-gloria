@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://nces1uat5kxl"]
+
+[ext_resource type="Script" uid="uid://dtw6varh2eiqr" path="res://scenes/ui/fighter_hud.gd" id="1_lpnl4"]
+
+[node name="FighterHUD" type="VBoxContainer" unique_id=1016878292]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_lpnl4")
+
+[node name="NameLabel" type="Label" parent="." unique_id=281865413]
+layout_mode = 2
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1134440677]
+modulate = Color(0.12055644, 0.76113456, 0.31429783, 1)
+custom_minimum_size = Vector2(160, 8)
+layout_mode = 2
+show_percentage = false
+
+[node name="StaminaBar" type="ProgressBar" parent="." unique_id=2116182955]
+modulate = Color(0.105882354, 1, 1, 1)
+custom_minimum_size = Vector2(160, 8)
+layout_mode = 2
+show_percentage = false

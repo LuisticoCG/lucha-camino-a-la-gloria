@@ -7,6 +7,8 @@ const STUDIO_NAME: String = "Luístico Game Studios"
 @export var rival_data: FighterData
 @onready var player_fighter: Fighter = $PlayerFighter
 @onready var rival_fighter: Fighter = $RivalFighter
+@onready var player_hud: FighterHUD = $PlayerHUD
+@onready var rival_hud: FighterHUD = $RivalHUD
 
 
 func _ready() -> void:
@@ -18,27 +20,20 @@ func _ready() -> void:
 
 	player_fighter.setup(player_data)
 	rival_fighter.setup(rival_data)
-	_run_quick_test()
+	player_hud.bind_fighter(player_fighter)
+	rival_hud.bind_fighter(rival_fighter)
 
 
-func _run_quick_test() -> void:
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_accept"):
+		_debug_hit()
+
+
+# Temporary: lets us test the bars until the turn system exists.
+func _debug_hit() -> void:
 	var chop: MoveData = player_data.moves[0]
-	print(player_fighter.get_status())
-	print(rival_fighter.get_status())
-
-	if player_fighter.can_use(chop):
-		player_fighter.spend_stamina(chop.stamina_cost)
-		rival_fighter.take_damage(chop.base_damage)
-
-	print("--- After %s ---" % chop.move_name)
-	print(player_fighter.get_status())
-	print(rival_fighter.get_status())
-
-
-func _print_fighter(data: FighterData) -> void:
-	print(data.get_summary())
-	if data.moves.is_empty():
-		push_warning("%s has no moves assigned." % data.fighter_name)
+	if not player_fighter.can_use(chop):
+		print("Not enough stamina for %s." % chop.move_name)
 		return
-	for move in data.moves:
-		print("  - %s" % move.get_summary())
+	player_fighter.spend_stamina(chop.stamina_cost)
+	rival_fighter.take_damage(chop.base_damage)

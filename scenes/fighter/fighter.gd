@@ -2,6 +2,9 @@ class_name Fighter
 extends Node2D
 ## Un luchador en el ring. Guarda el estado que cambia durante la pelea.
 
+signal health_changed(current: int, maximum: int)   # NEW
+signal stamina_changed(current: int, maximum: int)  # NEW
+
 var data: FighterData
 var current_health: int = 0
 var current_stamina: int = 0
@@ -21,6 +24,7 @@ func take_damage(amount: int) -> void:
 		push_warning("Fighter.take_damage: negative amount ignored.")
 		return
 	current_health = clampi(current_health - amount, 0, data.max_health)
+	health_changed.emit(current_health, data.max_health)  # NEW
 
 
 func can_use(move: MoveData) -> bool:
@@ -29,6 +33,7 @@ func can_use(move: MoveData) -> bool:
 
 func spend_stamina(amount: int) -> void:
 	current_stamina = clampi(current_stamina - amount, 0, data.max_stamina)
+	stamina_changed.emit(current_stamina, data.max_stamina)  # NEW
 
 
 func get_status() -> String:
