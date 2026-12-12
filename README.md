@@ -3,7 +3,7 @@
 RPG de lucha libre por turnos con modo carrera, en pixel art 2D con identidad mexicana.
 Desarrollado por **Luístico Game Studios**.
 
-> Estado: en desarrollo. Fase 0 (fundamentos) completada.
+> Estado: en desarrollo. Fase 1 (MVP de combate) en progreso..
 
 ## Concepto
 
@@ -19,9 +19,9 @@ a través de combates, entrenamiento, rivalidades y campeonatos.
 ## Primera versión jugable (MVP)
 
 - [ ] Arena
-- [ ] Dos luchadores
-- [ ] Barras de salud y resistencia
-- [ ] Cinco movimientos básicos
+- [x] Dos luchadores
+- [x] Barras de salud y resistencia
+- [x] Cinco movimientos básicos
 - [ ] Sistema de turnos
 - [ ] Oponente controlado por IA
 - [ ] Conteo de tres
