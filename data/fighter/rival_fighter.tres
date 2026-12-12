@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FighterData" format=3 uid="uid://bm2kgsabwchyr"]
+
+[ext_resource type="Script" uid="uid://cg2cvostp1nhx" path="res://resource/fighter_data.gd" id="1_gdvle"]
+
+[resource]
+script = ExtResource("1_gdvle")
+fighter_name = "Rival"
+strength = 15
+technique = 15
+agility = 15
+endurance = 15
+durability = 15
+charisma = 15
+metadata/_custom_type_script = "uid://cg2cvostp1nhx"

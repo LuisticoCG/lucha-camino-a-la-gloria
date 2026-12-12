@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="FighterData" format=3 uid="uid://x6fkf06rbaat"]
+
+[ext_resource type="Script" uid="uid://cg2cvostp1nhx" path="res://resource/fighter_data.gd" id="1_upipa"]
+
+[resource]
+script = ExtResource("1_upipa")
+fighter_name = "Protagonista"
+metadata/_custom_type_script = "uid://cg2cvostp1nhx"
