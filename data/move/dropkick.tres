@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MoveData" format=3 uid="uid://byyxpfi4wm1fd"]
+
+[ext_resource type="Script" uid="uid://c5ccs6dev0ie" path="res://resource/move_data.gd" id="1_xum0p"]
+
+[resource]
+script = ExtResource("1_xum0p")
+move_name = "Dropkick"
+base_damage = 11
+stamina_cost = 6
+base_accuracy = 0.85
+metadata/_custom_type_script = "uid://c5ccs6dev0ie"

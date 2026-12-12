@@ -1,8 +1,15 @@
 [gd_resource type="Resource" script_class="FighterData" format=3 uid="uid://x6fkf06rbaat"]
 
+[ext_resource type="Script" uid="uid://c5ccs6dev0ie" path="res://resource/move_data.gd" id="1_i4r5k"]
 [ext_resource type="Script" uid="uid://cg2cvostp1nhx" path="res://resource/fighter_data.gd" id="1_upipa"]
+[ext_resource type="Resource" uid="uid://c2v0rmnt1fj4n" path="res://data/move/chop.tres" id="2_4km2v"]
+[ext_resource type="Resource" uid="uid://byyxpfi4wm1fd" path="res://data/move/dropkick.tres" id="3_nhtfk"]
+[ext_resource type="Resource" uid="uid://tp4nv765n5j4" path="res://data/move/headlock.tres" id="4_c13yv"]
+[ext_resource type="Resource" uid="uid://84etdi3lqgj1" path="res://data/move/plancha.tres" id="5_me8qb"]
+[ext_resource type="Resource" uid="uid://c4v0cexxld1fj" path="res://data/move/suplex.tres" id="6_awxi7"]
 
 [resource]
 script = ExtResource("1_upipa")
 fighter_name = "Protagonista"
+moves = Array[ExtResource("1_i4r5k")]([ExtResource("2_4km2v"), ExtResource("3_nhtfk"), ExtResource("4_c13yv"), ExtResource("5_me8qb"), ExtResource("6_awxi7")])
 metadata/_custom_type_script = "uid://cg2cvostp1nhx"

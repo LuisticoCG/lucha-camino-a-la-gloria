@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MoveData" format=3 uid="uid://tp4nv765n5j4"]
+
+[ext_resource type="Script" uid="uid://c5ccs6dev0ie" path="res://resource/move_data.gd" id="1_mp1br"]
+
+[resource]
+script = ExtResource("1_mp1br")
+move_name = "Headlock"
+move_type = 1
+stamina_cost = 7
+base_accuracy = 0.85
+metadata/_custom_type_script = "uid://c5ccs6dev0ie"

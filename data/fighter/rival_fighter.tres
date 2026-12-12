@@ -1,14 +1,16 @@
 [gd_resource type="Resource" script_class="FighterData" format=3 uid="uid://bm2kgsabwchyr"]
 
 [ext_resource type="Script" uid="uid://cg2cvostp1nhx" path="res://resource/fighter_data.gd" id="1_gdvle"]
+[ext_resource type="Script" uid="uid://c5ccs6dev0ie" path="res://resource/move_data.gd" id="1_x7acj"]
+[ext_resource type="Resource" uid="uid://c2v0rmnt1fj4n" path="res://data/move/chop.tres" id="2_vvbdd"]
+[ext_resource type="Resource" uid="uid://byyxpfi4wm1fd" path="res://data/move/dropkick.tres" id="3_c71gc"]
+[ext_resource type="Resource" uid="uid://tp4nv765n5j4" path="res://data/move/headlock.tres" id="4_oat5i"]
+[ext_resource type="Resource" uid="uid://84etdi3lqgj1" path="res://data/move/plancha.tres" id="5_7ug28"]
+[ext_resource type="Resource" uid="uid://c4v0cexxld1fj" path="res://data/move/suplex.tres" id="6_vvbdd"]
 
 [resource]
 script = ExtResource("1_gdvle")
 fighter_name = "Rival"
-strength = 15
-technique = 15
-agility = 15
-endurance = 15
-durability = 15
-charisma = 15
+moves = Array[ExtResource("1_x7acj")]([ExtResource("2_vvbdd"), ExtResource("3_c71gc"), ExtResource("4_oat5i"), ExtResource("5_7ug28"), ExtResource("6_vvbdd")])
+strength = 30
 metadata/_custom_type_script = "uid://cg2cvostp1nhx"

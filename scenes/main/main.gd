@@ -14,5 +14,14 @@ func _ready() -> void:
 		push_error("Main: assign player_data and rival_data in the Inspector.")
 		return
 
-	print(player_data.get_summary())
-	print(rival_data.get_summary())
+	_print_fighter(player_data)
+	_print_fighter(rival_data)
+
+
+func _print_fighter(data: FighterData) -> void:
+	print(data.get_summary())
+	if data.moves.is_empty():
+		push_warning("%s has no moves assigned." % data.fighter_name)
+		return
+	for move in data.moves:
+		print("  - %s" % move.get_summary())
