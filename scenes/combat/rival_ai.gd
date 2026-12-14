@@ -45,3 +45,11 @@ func _get_cheapest(moves: Array[MoveData]) -> MoveData:
 		if move.stamina_cost < cheapest.stamina_cost:
 			cheapest = move
 	return cheapest
+	
+	
+const PIN_HEALTH_RATIO: float = 0.25
+
+
+func should_pin(opponent: Fighter) -> bool:
+	var health_ratio: float = float(opponent.current_health) / opponent.data.max_health
+	return health_ratio <= PIN_HEALTH_RATIO

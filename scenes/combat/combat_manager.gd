@@ -4,18 +4,23 @@ extends Node
 
 signal turn_started(fighter: Fighter)
 signal move_resolved(attacker: Fighter, move: MoveData, hit: bool)
+signal pin_attempted(attacker: Fighter, count: int)
+signal combat_ended(winner: Fighter)
 
 enum Turn { PLAYER, RIVAL }
 
 var player: Fighter
 var rival: Fighter
 var current_turn: Turn = Turn.PLAYER
-
+var is_over: bool = false
 
 func start_combat(player_fighter: Fighter, rival_fighter: Fighter) -> void:
 	player = player_fighter
 	rival = rival_fighter
 	current_turn = Turn.PLAYER
+	if is_over:
+		return
+		
 	turn_started.emit(player)
 
 
@@ -34,6 +39,29 @@ func perform_move(move: MoveData) -> void:
 
 	move_resolved.emit(attacker, move, hit)
 	_end_turn()
+	
+
+func perform_pin() -> void:
+	if is_over:
+		return
+	var attacker: Fighter = _get_active_fighter()
+	var defender: Fighter = _get_inactive_fighter()
+	var count: int = _roll_pin_count(defender)
+	pin_attempted.emit(attacker, count)
+
+	if count == 3:
+		is_over = true
+		combat_ended.emit(attacker)
+		return
+	_end_turn()
+
+
+func _roll_pin_count(defender: Fighter) -> int:
+	var health_ratio: float = float(defender.current_health) / defender.data.max_health
+	var pin_chance: float = pow(1.0 - health_ratio, 2)
+	if randf() < pin_chance:
+		return 3
+	return randi_range(1, 2)	
 
 
 func _end_turn() -> void:
