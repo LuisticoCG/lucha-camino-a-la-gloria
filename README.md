@@ -18,15 +18,15 @@ a través de combates, entrenamiento, rivalidades y campeonatos.
 
 ## Primera versión jugable (MVP)
 
-- [ ] Arena
+- [x] Arena
 - [x] Dos luchadores
 - [x] Barras de salud y resistencia
 - [x] Cinco movimientos básicos
-- [ ] Sistema de turnos
-- [ ] Oponente controlado por IA
-- [ ] Conteo de tres
-- [ ] Victoria y derrota
-- [ ] Reiniciar combate
+- [x] Sistema de turnos
+- [x] Oponente controlado por IA
+- [x] Conteo de tres
+- [x] Victoria y derrota
+- [x] Reiniciar combate
 
 ## Hoja de ruta
 
