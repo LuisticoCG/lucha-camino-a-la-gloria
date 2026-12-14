@@ -4,7 +4,7 @@
 [ext_resource type="Resource" uid="uid://x6fkf06rbaat" path="res://data/fighter/player_fighter.tres" id="2_h2yge"]
 [ext_resource type="Resource" uid="uid://bm2kgsabwchyr" path="res://data/fighter/rival_fighter.tres" id="3_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://nces1uat5kxl" path="res://scenes/ui/fighter_hud.tscn" id="4_6q06x"]
-[ext_resource type="PackedScene" uid="uid://dfq2puvcyim6c" path="res://scenes/main/arena.tscn" id="4_hujxm"]
+[ext_resource type="PackedScene" uid="uid://dfq2puvcyim6c" path="res://scenes/arena/arena.tscn" id="4_hujxm"]
 [ext_resource type="PackedScene" uid="uid://d3207ocseu3rq" path="res://scenes/fighter/fighter.tscn" id="4_l3cfh"]
 [ext_resource type="Script" uid="uid://be4ue4poawfds" path="res://scenes/combat/combat_manager.gd" id="6_ow5a4"]
 
@@ -55,3 +55,10 @@ offset_left = 280.0
 offset_top = 150.0
 offset_right = 320.0
 offset_bottom = 173.0
+
+[node name="RestartButton" type="Button" parent="." unique_id=1433232183]
+offset_left = 280.0
+offset_top = 180.0
+offset_right = 288.0
+offset_bottom = 188.0
+text = "Revancha"
