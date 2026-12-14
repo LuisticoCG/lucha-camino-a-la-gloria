@@ -32,8 +32,19 @@ func can_use(move: MoveData) -> bool:
 
 
 func spend_stamina(amount: int) -> void:
-	current_stamina = clampi(current_stamina - amount, 0, data.max_stamina)
-	stamina_changed.emit(current_stamina, data.max_stamina)  # NEW
+	_set_stamina(current_stamina - amount)
+
+
+func recover_stamina(amount: int) -> void:
+	if amount < 0:
+		push_warning("Fighter.recover_stamina: negative amount ignored.")
+		return
+	_set_stamina(current_stamina + amount)
+
+
+func _set_stamina(value: int) -> void:
+	current_stamina = clampi(value, 0, data.max_stamina)
+	stamina_changed.emit(current_stamina, data.max_stamina)
 
 
 func get_status() -> String:
