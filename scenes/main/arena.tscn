@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dfq2puvcyim6c"]
+
+[node name="Arena" type="Node2D" unique_id=2122255367]
+
+[node name="Background" type="ColorRect" parent="." unique_id=318753556]
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.050980393, 0.019607844, 1, 1)
+
+[node name="Floor" type="ColorRect" parent="Background" unique_id=50158021]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 280.0
+offset_right = 580.0
+offset_bottom = 340.0
+color = Color(0.583047, 0.583047, 0.5830469, 1)
+
+[node name="PostLeft" type="ColorRect" parent="Background" unique_id=758952456]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 196.0
+offset_right = 64.0
+offset_bottom = 284.0
+color = Color(0.26475334, 0.26475334, 0.26475334, 1)
+
+[node name="PostRight" type="ColorRect" parent="Background" unique_id=597289959]
+layout_mode = 0
+offset_left = 576.0
+offset_top = 196.0
+offset_right = 584.0
+offset_bottom = 284.0
+color = Color(0.26666668, 0.26666668, 0.26666668, 1)
+
+[node name="RopeTop" type="ColorRect" parent="Background" unique_id=1921097071]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 204.0
+offset_right = 580.0
+offset_bottom = 207.0
+color = Color(0.18394074, 0.7976671, 0.13705134, 1)
+
+[node name="RopeMiddle" type="ColorRect" parent="Background" unique_id=86874342]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 228.0
+offset_right = 580.0
+offset_bottom = 231.0
+
+[node name="RopeBottom" type="ColorRect" parent="Background" unique_id=905770328]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 252.0
+offset_right = 580.0
+offset_bottom = 255.0
+color = Color(0.9436406, 0, 0.031687554, 1)
