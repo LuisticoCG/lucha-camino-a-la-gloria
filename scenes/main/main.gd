@@ -63,14 +63,14 @@ func _on_turn_started(fighter: Fighter) -> void:
 	_set_buttons_enabled(is_player_turn)
 	if not is_player_turn:
 		await get_tree().create_timer(0.8).timeout
+		if rival_ai.should_pin(player_fighter):
+			combat.perform_pin()
+			return
 		var move: MoveData = rival_ai.choose_move(rival_fighter, player_fighter)
 		if move == null:
 			log_label.text = "%s está agotado..." % rival_data.fighter_name
 			return
 		combat.perform_move(move)
-		if rival_ai.should_pin(player_fighter):
-			combat.perform_pin()
-			return
 
 
 
