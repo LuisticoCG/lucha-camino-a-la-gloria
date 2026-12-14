@@ -13,6 +13,8 @@ const STUDIO_NAME: String = "Luístico Game Studios"
 @onready var log_label: Label = $LogLabel
 @onready var move_buttons: HBoxContainer = $MoveButtons
 
+var rival_ai: RivalAI = RivalAI.new()
+
 func _ready() -> void:
 	print("%s de %s se inició correctamente." % [GAME_TITLE, STUDIO_NAME])
 
@@ -53,15 +55,12 @@ func _on_turn_started(fighter: Fighter) -> void:
 	_set_buttons_enabled(is_player_turn)
 	if not is_player_turn:
 		await get_tree().create_timer(0.8).timeout
-		combat.perform_move(_pick_rival_move())
+		var move: MoveData = rival_ai.choose_move(rival_fighter, player_fighter)
+		if move == null:
+			log_label.text = "%s está agotado..." % rival_data.fighter_name
+			return
+		combat.perform_move(move)
 
-
-# Placeholder until the AI task: first move the rival can afford.
-func _pick_rival_move() -> MoveData:
-	for move in rival_data.moves:
-		if rival_fighter.can_use(move):
-			return move
-	return rival_data.moves[0]
 
 
 func _on_move_resolved(attacker: Fighter, move: MoveData, hit: bool) -> void:
