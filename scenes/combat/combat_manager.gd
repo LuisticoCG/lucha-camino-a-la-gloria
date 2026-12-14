@@ -14,6 +14,20 @@ var rival: Fighter
 var current_turn: Turn = Turn.PLAYER
 var is_over: bool = false
 
+signal rest_performed(fighter: Fighter, amount: int)
+
+const REST_BASE_RECOVERY: int = 20
+
+
+func perform_rest() -> void:
+	if is_over:
+		return
+	var fighter: Fighter = _get_active_fighter()
+	var amount: int = REST_BASE_RECOVERY + int(fighter.data.endurance / 2.0)
+	fighter.recover_stamina(amount)
+	rest_performed.emit(fighter, amount)
+	_end_turn()
+
 func start_combat(player_fighter: Fighter, rival_fighter: Fighter) -> void:
 	player = player_fighter
 	rival = rival_fighter

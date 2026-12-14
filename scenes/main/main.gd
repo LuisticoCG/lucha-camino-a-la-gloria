@@ -15,6 +15,12 @@ const STUDIO_NAME: String = "Luístico Game Studios"
 @onready var result_label: Label = $ResultLabel
 var rival_ai: RivalAI = RivalAI.new()
 
+func _add_action_button(text: String, action: Callable) -> void:
+	var button: Button = Button.new()
+	button.text = text
+	button.pressed.connect(action)
+	move_buttons.add_child(button)
+
 func _ready() -> void:
 	print("%s de %s se inició correctamente." % [GAME_TITLE, STUDIO_NAME])
 
@@ -26,27 +32,22 @@ func _ready() -> void:
 	rival_fighter.setup(rival_data)
 	player_hud.bind_fighter(player_fighter)
 	rival_hud.bind_fighter(rival_fighter)
-	
 	combat.turn_started.connect(_on_turn_started)
 	combat.move_resolved.connect(_on_move_resolved)
 	_build_move_buttons()
-	
 	combat.pin_attempted.connect(_on_pin_attempted)
 	combat.combat_ended.connect(_on_combat_ended)
 	combat.start_combat(player_fighter, rival_fighter)
+	combat.rest_performed.connect(_on_rest_performed)
 
+func _on_rest_performed(fighter: Fighter, amount: int) -> void:
+	log_label.text = "%s descansa y recupera %d de stamina." % [fighter.data.fighter_name, amount]
 
 func _build_move_buttons() -> void:
 	for move in player_data.moves:
-		var button: Button = Button.new()
-		button.text = move.move_name
-		button.pressed.connect(_on_move_button_pressed.bind(move))
-		move_buttons.add_child(button)
-		
-	var pin_button: Button = Button.new()
-	pin_button.text = "Cubrir"
-	pin_button.pressed.connect(combat.perform_pin)
-	move_buttons.add_child(pin_button)	
+		_add_action_button(move.move_name, combat.perform_move.bind(move))
+	_add_action_button("Cubrir", combat.perform_pin)
+	_add_action_button("Descansar", combat.perform_rest)
 
 
 func _set_buttons_enabled(enabled: bool) -> void:
@@ -68,7 +69,7 @@ func _on_turn_started(fighter: Fighter) -> void:
 			return
 		var move: MoveData = rival_ai.choose_move(rival_fighter, player_fighter)
 		if move == null:
-			log_label.text = "%s está agotado..." % rival_data.fighter_name
+			combat.perform_rest()
 			return
 		combat.perform_move(move)
 
