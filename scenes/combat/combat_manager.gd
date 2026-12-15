@@ -3,7 +3,7 @@ extends Node
 ## Controla el flujo del combate: turnos y ejecución de movimientos.
 
 signal turn_started(fighter: Fighter)
-signal move_resolved(attacker: Fighter, move: MoveData, hit: bool)
+signal move_resolved(attacker: Fighter, move: MoveData, hit: bool, damage: int)
 signal pin_attempted(attacker: Fighter, count: int)
 signal combat_ended(winner: Fighter)
 
@@ -39,19 +39,22 @@ func start_combat(player_fighter: Fighter, rival_fighter: Fighter) -> void:
 
 
 func perform_move(move: MoveData) -> void:
+	if is_over:
+		return
 	var attacker: Fighter = _get_active_fighter()
 	var defender: Fighter = _get_inactive_fighter()
-
 	if not attacker.can_use(move):
-		push_warning("%s cannot afford %s." % [attacker.data.fighter_name, move.move_name])
+		push_warning("%s no tiene stamina para %s" % [attacker.data.fighter_name, move.move_name])
 		return
 
 	attacker.spend_stamina(move.stamina_cost)
-	var hit: bool = randf() < move.base_accuracy
+	var hit_chance := CombatFormulas.calculate_hit_chance(attacker.data, defender.data, move)
+	var hit := randf() < hit_chance
+	var damage := 0
 	if hit:
-		defender.take_damage(move.base_damage)
-
-	move_resolved.emit(attacker, move, hit)
+		damage = CombatFormulas.calculate_damage(attacker.data, defender.data, move)
+		defender.take_damage(damage)
+	move_resolved.emit(attacker, move, hit, damage)
 	_end_turn()
 	
 

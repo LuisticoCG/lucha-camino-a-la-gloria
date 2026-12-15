@@ -77,8 +77,8 @@ func _on_turn_started(fighter: Fighter) -> void:
 		combat.perform_move(move)
 
 
-func _on_move_resolved(attacker: Fighter, move: MoveData, hit: bool) -> void:
-	var result: String = "¡acierta!" if hit else "¡falla!"
+func _on_move_resolved(attacker: Fighter, move: MoveData, hit: bool, damage: int) -> void:
+	var result := ("¡acierta! (%d de daño)" % damage) if hit else "¡falla!"
 	log_label.text = "%s usa %s... %s" % [attacker.data.fighter_name, move.move_name, result]
 
 

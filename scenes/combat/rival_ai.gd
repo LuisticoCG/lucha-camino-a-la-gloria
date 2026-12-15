@@ -10,7 +10,7 @@ func choose_move(self_fighter: Fighter, opponent: Fighter) -> MoveData:
 	if affordable.is_empty():
 		return null
 
-	var finisher: MoveData = _get_best_finisher(affordable, opponent.current_health)
+	var finisher := _get_best_finisher(affordable, self_fighter, opponent)
 	if finisher != null:
 		return finisher
 
@@ -29,10 +29,11 @@ func _get_affordable_moves(fighter: Fighter) -> Array[MoveData]:
 	return result
 
 
-func _get_best_finisher(moves: Array[MoveData], target_health: int) -> MoveData:
+func _get_best_finisher(moves: Array[MoveData], attacker: Fighter, target: Fighter) -> MoveData:
 	var best: MoveData = null
 	for move in moves:
-		if move.base_damage < target_health:
+		var damage := CombatFormulas.calculate_damage(attacker.data, target.data, move)
+		if damage < target.current_health:
 			continue
 		if best == null or move.base_accuracy > best.base_accuracy:
 			best = move
