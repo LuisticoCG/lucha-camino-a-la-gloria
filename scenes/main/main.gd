@@ -17,6 +17,7 @@ const STUDIO_NAME: String = "Luístico Game Studios"
 @onready var result_label: Label = $ResultLabel
 @onready var restart_button: Button = $RestartButton
 
+
 var rival_ai: RivalAI = RivalAI.new()
 
 
@@ -41,6 +42,7 @@ func _ready() -> void:
 	combat.combat_ended.connect(_on_combat_ended)
 	_build_move_buttons()
 	combat.start_combat(player_fighter, rival_fighter)
+	combat.move_crashed.connect(_on_move_crashed)
 
 
 func _build_move_buttons() -> void:
@@ -81,6 +83,8 @@ func _on_move_resolved(attacker: Fighter, move: MoveData, hit: bool, damage: int
 	var result := ("¡acierta! (%d de daño)" % damage) if hit else "¡falla!"
 	log_label.text = "%s usa %s... %s" % [attacker.data.fighter_name, move.move_name, result]
 
+func _on_move_crashed(attacker: Fighter, damage: int) -> void:
+	log_label.text += " ¡%s se estrella! (%d de daño)" % [attacker.data.fighter_name, damage]
 
 func _on_pin_attempted(attacker: Fighter, count: int) -> void:
 	var counting: String = ""

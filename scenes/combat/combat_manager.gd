@@ -15,6 +15,7 @@ var current_turn: Turn = Turn.PLAYER
 var is_over: bool = false
 
 signal rest_performed(fighter: Fighter, amount: int)
+signal move_crashed(attacker: Fighter, damage: int)
 
 const REST_BASE_RECOVERY: int = 20
 
@@ -54,8 +55,14 @@ func perform_move(move: MoveData) -> void:
 	if hit:
 		damage = CombatFormulas.calculate_damage(attacker.data, defender.data, move)
 		defender.take_damage(damage)
-	move_resolved.emit(attacker, move, hit, damage)
+
+		move_resolved.emit(attacker, move, hit, damage)
+	if not hit and move.move_type == MoveData.MoveType.AERIAL:
+		var crash := CombatFormulas.calculate_crash_damage(move)
+		attacker.take_damage(crash)
+		move_crashed.emit(attacker, crash)
 	_end_turn()
+	
 	
 
 func perform_pin() -> void:

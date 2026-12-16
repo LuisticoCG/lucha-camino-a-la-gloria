@@ -6,11 +6,13 @@ extends RefCounted
 const MIN_DAMAGE := 1
 const MIN_HIT_CHANCE := 0.10
 const MAX_HIT_CHANCE := 0.98
+const AERIAL_CRASH_RATIO := 0.5
 
 
 static func calculate_damage(attacker: FighterData, defender: FighterData, move: MoveData) -> int:
 	# Fuerza: cada punto suma 1 % de daño (STR 30 => x1.30).
-	var attack_multiplier := 1.0 + attacker.strength / 100.0
+	var offense := get_offense_stat(attacker, move)
+	var attack_multiplier := 1.0 + offense / 100.0
 	# Durabilidad: cada punto quita 0.5 % (DUR 100 => x0.50).
 	var defense_multiplier := 1.0 - defender.durability / 200.0
 	var damage := move.base_damage * attack_multiplier * defense_multiplier
@@ -21,3 +23,17 @@ static func calculate_hit_chance(attacker: FighterData, defender: FighterData, m
 	# Técnica del atacante contra agilidad del defensor.
 	var modifier := (attacker.technique - defender.agility) / 200.0
 	return clampf(move.base_accuracy + modifier, MIN_HIT_CHANCE, MAX_HIT_CHANCE)
+
+static func get_offense_stat(attacker: FighterData, move: MoveData) -> int:
+	match move.move_type:
+		MoveData.MoveType.GRAPPLE:
+			return attacker.technique
+		MoveData.MoveType.POWER:
+			return roundi(attacker.strength * 1.5)
+		MoveData.MoveType.AERIAL:
+			return attacker.agility
+	return attacker.strength
+
+
+static func calculate_crash_damage(move: MoveData) -> int:
+	return maxi(MIN_DAMAGE, roundi(move.base_damage * AERIAL_CRASH_RATIO))

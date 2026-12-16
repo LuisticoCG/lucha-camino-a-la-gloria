@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_xum0p")
 move_name = "Dropkick"
+move_type = 3
 base_damage = 11
 stamina_cost = 6
 base_accuracy = 0.85
