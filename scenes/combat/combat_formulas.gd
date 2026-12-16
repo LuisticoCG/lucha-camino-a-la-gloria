@@ -8,10 +8,11 @@ const MIN_HIT_CHANCE := 0.10
 const MAX_HIT_CHANCE := 0.98
 const AERIAL_CRASH_RATIO := 0.5
 const MAX_SUBMISSION_CHANCE := 0.9
-const BASE_COUNTER_CHANCE := 0.05
+const BASE_COUNTER_CHANCE := 0.15
 const MAX_COUNTER_CHANCE := 0.35
 const COUNTER_DAMAGE_RATIO := 0.5
 const COUNTERABLE_TYPES := [MoveData.MoveType.GRAPPLE, MoveData.MoveType.POWER, MoveData.MoveType.SUBMISSION]
+const MOMENTUM_GAIN_MULTIPLIER := 1.5
 
 static func calculate_damage(attacker: FighterData, defender: FighterData, move: MoveData) -> int:
 	# Fuerza: cada punto suma 1 % de daño (STR 30 => x1.30).
@@ -64,4 +65,5 @@ static func calculate_counter_damage(move: MoveData) -> int:
 	
 static func calculate_momentum_gain(attacker: FighterData, damage: int) -> int:
 	# El carisma prende más al público.
-	return damage + roundi(attacker.charisma / 10.0)
+	
+	return roundi((damage + attacker.charisma / 10.0) * MOMENTUM_GAIN_MULTIPLIER)

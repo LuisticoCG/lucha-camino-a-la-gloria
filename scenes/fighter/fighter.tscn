@@ -6,6 +6,7 @@
 script = ExtResource("1_s7o8r")
 
 [node name="Body" type="ColorRect" parent="." unique_id=1534796158]
-offset_right = 32.0
-offset_bottom = 64.0
-color = Color(0.68395096, 0.03267452, 0.4232385, 1)
+offset_left = -16.0
+offset_top = -64.0
+offset_right = 16.0
+color = Color(0.9992637, 0.9691128, 0.98022753, 1)

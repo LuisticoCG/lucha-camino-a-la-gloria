@@ -28,6 +28,16 @@ a través de combates, entrenamiento, rivalidades y campeonatos.
 - [x] Victoria y derrota
 - [x] Reiniciar combate
 
+## Fase 2: Combate completo (v0.2.0)
+- [x] Atributos en las fórmulas: fuerza, técnica, agilidad, durabilidad y carisma
+- [x] Identidad por tipo de movimiento (golpe, llave, poder, aéreo, rendición)
+- [x] Movimientos aéreos arriesgados: si fallan, te estrellas
+- [x] Rendiciones como segunda forma de ganar
+- [x] Reversiones según agilidad contra técnica
+- [x] Medidor de momentum y movimiento remate
+- [x] Botones que se desactivan sin stamina y panel de acciones
+- [x] Balance medido con playtest (12 a 20 turnos por lucha)
+
 ## Hoja de ruta
 
 1. Fundamentos

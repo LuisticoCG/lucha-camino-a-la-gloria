@@ -29,26 +29,34 @@ offset_bottom = 63.0
 
 [node name="PlayerFighter" parent="." unique_id=277699438 instance=ExtResource("4_l3cfh")]
 modulate = Color(0.06666667, 0.99607843, 0.05882353, 1)
-position = Vector2(200, 280)
+self_modulate = Color(1, 0.11764706, 1, 1)
+position = Vector2(200, 250)
 
 [node name="RivalFighter" parent="." unique_id=1070998496 instance=ExtResource("4_l3cfh")]
 modulate = Color(0.90588236, 0.050980393, 0.043137256, 1)
-position = Vector2(440, 280)
+position = Vector2(440, 250)
 
 [node name="CombatManager" type="Node2D" parent="." unique_id=2088528187]
 script = ExtResource("6_ow5a4")
 
 [node name="LogLabel" type="Label" parent="." unique_id=566387896]
 offset_left = 16.0
-offset_top = 290.0
+offset_top = 64.0
 offset_right = 56.0
-offset_bottom = 313.0
+offset_bottom = 87.0
 
-[node name="MoveButtons" type="HBoxContainer" parent="." unique_id=1952284788]
-offset_left = 16.0
-offset_top = 320.0
-offset_right = 56.0
+[node name="ActionPanel" type="ColorRect" parent="." unique_id=1132953212]
+offset_top = 292.0
+offset_right = 640.0
 offset_bottom = 360.0
+color = Color(0.0045364476, 0.004536448, 0.0045364476, 1)
+
+[node name="MoveButtons" type="GridContainer" parent="." unique_id=2019271514]
+offset_left = 8.0
+offset_top = 298.0
+offset_right = 48.0
+offset_bottom = 338.0
+columns = 5
 
 [node name="ResultLabel" type="Label" parent="." unique_id=1785332286]
 offset_left = 280.0
