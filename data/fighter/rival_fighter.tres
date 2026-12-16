@@ -7,10 +7,11 @@
 [ext_resource type="Resource" uid="uid://tp4nv765n5j4" path="res://data/move/headlock.tres" id="4_oat5i"]
 [ext_resource type="Resource" uid="uid://84etdi3lqgj1" path="res://data/move/plancha.tres" id="5_7ug28"]
 [ext_resource type="Resource" uid="uid://c4v0cexxld1fj" path="res://data/move/suplex.tres" id="6_vvbdd"]
+[ext_resource type="Resource" uid="uid://cpyy216q87ik1" path="res://data/move/ambar.tres" id="7_c71gc"]
 
 [resource]
 script = ExtResource("1_gdvle")
 fighter_name = "Rival"
-moves = Array[ExtResource("1_x7acj")]([ExtResource("2_vvbdd"), ExtResource("3_c71gc"), ExtResource("4_oat5i"), ExtResource("5_7ug28"), ExtResource("6_vvbdd")])
+moves = Array[ExtResource("1_x7acj")]([ExtResource("2_vvbdd"), ExtResource("3_c71gc"), ExtResource("4_oat5i"), ExtResource("5_7ug28"), ExtResource("6_vvbdd"), ExtResource("7_c71gc")])
 strength = 30
 metadata/_custom_type_script = "uid://cg2cvostp1nhx"

@@ -7,6 +7,7 @@ const MIN_DAMAGE := 1
 const MIN_HIT_CHANCE := 0.10
 const MAX_HIT_CHANCE := 0.98
 const AERIAL_CRASH_RATIO := 0.5
+const MAX_SUBMISSION_CHANCE := 0.9
 
 
 static func calculate_damage(attacker: FighterData, defender: FighterData, move: MoveData) -> int:
@@ -32,8 +33,16 @@ static func get_offense_stat(attacker: FighterData, move: MoveData) -> int:
 			return roundi(attacker.strength * 1.5)
 		MoveData.MoveType.AERIAL:
 			return attacker.agility
+		MoveData.MoveType.SUBMISSION:
+			return attacker.technique
 	return attacker.strength
 
 
 static func calculate_crash_damage(move: MoveData) -> int:
 	return maxi(MIN_DAMAGE, roundi(move.base_damage * AERIAL_CRASH_RATIO))
+	
+static func calculate_submission_chance(attacker: FighterData, defender: FighterData, defender_health_ratio: float) -> float:
+	# Mientras menos salud, más fácil rendirse (igual que el conteo de tres).
+	var base_chance := pow(1.0 - defender_health_ratio, 2)
+	var modifier := (attacker.technique - defender.endurance) / 200.0
+	return clampf(base_chance + modifier, 0.0, MAX_SUBMISSION_CHANCE)

@@ -16,6 +16,7 @@ var is_over: bool = false
 
 signal rest_performed(fighter: Fighter, amount: int)
 signal move_crashed(attacker: Fighter, damage: int)
+signal submission_attempted(attacker: Fighter, defender: Fighter, gave_up: bool)
 
 const REST_BASE_RECOVERY: int = 20
 
@@ -61,6 +62,16 @@ func perform_move(move: MoveData) -> void:
 		var crash := CombatFormulas.calculate_crash_damage(move)
 		attacker.take_damage(crash)
 		move_crashed.emit(attacker, crash)
+		
+	if hit and move.move_type == MoveData.MoveType.SUBMISSION:
+		var health_ratio := float(defender.current_health) / defender.data.max_health
+		var chance := CombatFormulas.calculate_submission_chance(attacker.data, defender.data, health_ratio)
+		var gave_up := randf() < chance
+		submission_attempted.emit(attacker, defender, gave_up)
+		if gave_up:
+			is_over = true
+			combat_ended.emit(attacker)
+			return
 	_end_turn()
 	
 	

@@ -7,9 +7,10 @@
 [ext_resource type="Resource" uid="uid://tp4nv765n5j4" path="res://data/move/headlock.tres" id="4_c13yv"]
 [ext_resource type="Resource" uid="uid://84etdi3lqgj1" path="res://data/move/plancha.tres" id="5_me8qb"]
 [ext_resource type="Resource" uid="uid://c4v0cexxld1fj" path="res://data/move/suplex.tres" id="6_awxi7"]
+[ext_resource type="Resource" uid="uid://cpyy216q87ik1" path="res://data/move/ambar.tres" id="7_4km2v"]
 
 [resource]
 script = ExtResource("1_upipa")
 fighter_name = "Protagonista"
-moves = Array[ExtResource("1_i4r5k")]([ExtResource("2_4km2v"), ExtResource("3_nhtfk"), ExtResource("4_c13yv"), ExtResource("5_me8qb"), ExtResource("6_awxi7")])
+moves = Array[ExtResource("1_i4r5k")]([ExtResource("2_4km2v"), ExtResource("3_nhtfk"), ExtResource("4_c13yv"), ExtResource("5_me8qb"), ExtResource("6_awxi7"), ExtResource("7_4km2v")])
 metadata/_custom_type_script = "uid://cg2cvostp1nhx"

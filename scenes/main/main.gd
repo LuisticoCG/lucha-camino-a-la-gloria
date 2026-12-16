@@ -43,6 +43,7 @@ func _ready() -> void:
 	_build_move_buttons()
 	combat.start_combat(player_fighter, rival_fighter)
 	combat.move_crashed.connect(_on_move_crashed)
+	combat.submission_attempted.connect(_on_submission_attempted)
 
 
 func _build_move_buttons() -> void:
@@ -106,3 +107,8 @@ func _on_combat_ended(winner: Fighter) -> void:
 
 func _on_restart_pressed() -> void:
 	get_tree().reload_current_scene()
+func _on_submission_attempted(_attacker: Fighter, defender: Fighter, gave_up: bool) -> void:
+	if gave_up:
+		log_label.text += " ¡%s se rinde!" % defender.data.fighter_name
+	else:
+		log_label.text += " ¡%s aguanta!" % defender.data.fighter_name

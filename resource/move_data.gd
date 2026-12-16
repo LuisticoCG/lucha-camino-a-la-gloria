@@ -2,7 +2,7 @@ class_name MoveData
 extends Resource
 ## Un movimiento que un luchador puede ejecutar en su turno.
 
-enum MoveType { STRIKE, GRAPPLE, POWER, AERIAL }
+enum MoveType { STRIKE, GRAPPLE, POWER, AERIAL, SUBMISSION }
 
 @export var move_name: String = "Move"
 @export var move_type: MoveType = MoveType.STRIKE
@@ -10,6 +10,7 @@ enum MoveType { STRIKE, GRAPPLE, POWER, AERIAL }
 @export_range(0, 100) var stamina_cost: int = 5
 @export_range(0.0, 1.0, 0.05) var base_accuracy: float = 0.9
 @export_multiline var description: String = ""
+
 
 
 func get_summary() -> String:
