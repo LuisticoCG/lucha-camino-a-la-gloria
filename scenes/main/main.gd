@@ -44,6 +44,7 @@ func _ready() -> void:
 	combat.start_combat(player_fighter, rival_fighter)
 	combat.move_crashed.connect(_on_move_crashed)
 	combat.submission_attempted.connect(_on_submission_attempted)
+	combat.move_countered.connect(_on_move_countered)
 
 
 func _build_move_buttons() -> void:
@@ -112,3 +113,5 @@ func _on_submission_attempted(_attacker: Fighter, defender: Fighter, gave_up: bo
 		log_label.text += " ¡%s se rinde!" % defender.data.fighter_name
 	else:
 		log_label.text += " ¡%s aguanta!" % defender.data.fighter_name
+func _on_move_countered(attacker: Fighter, defender: Fighter, move: MoveData, damage: int) -> void:
+	log_label.text = "%s intenta %s... ¡%s lo revierte! (%d de daño)" % [attacker.data.fighter_name, move.move_name, defender.data.fighter_name, damage]

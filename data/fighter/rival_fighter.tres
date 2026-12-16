@@ -14,4 +14,5 @@ script = ExtResource("1_gdvle")
 fighter_name = "Rival"
 moves = Array[ExtResource("1_x7acj")]([ExtResource("2_vvbdd"), ExtResource("3_c71gc"), ExtResource("4_oat5i"), ExtResource("5_7ug28"), ExtResource("6_vvbdd"), ExtResource("7_c71gc")])
 strength = 30
+agility = 100
 metadata/_custom_type_script = "uid://cg2cvostp1nhx"

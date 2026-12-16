@@ -17,6 +17,7 @@ var is_over: bool = false
 signal rest_performed(fighter: Fighter, amount: int)
 signal move_crashed(attacker: Fighter, damage: int)
 signal submission_attempted(attacker: Fighter, defender: Fighter, gave_up: bool)
+signal move_countered(attacker: Fighter, defender: Fighter, move: MoveData, damage: int)
 
 const REST_BASE_RECOVERY: int = 20
 
@@ -50,6 +51,14 @@ func perform_move(move: MoveData) -> void:
 		return
 
 	attacker.spend_stamina(move.stamina_cost)
+	if CombatFormulas.can_be_countered(move):
+		var counter_chance := CombatFormulas.calculate_counter_chance(attacker.data, defender.data)
+		if randf() < counter_chance:
+			var counter_damage := CombatFormulas.calculate_counter_damage(move)
+			attacker.take_damage(counter_damage)
+			move_countered.emit(attacker, defender, move, counter_damage)
+			_end_turn()
+			return
 	var hit_chance := CombatFormulas.calculate_hit_chance(attacker.data, defender.data, move)
 	var hit := randf() < hit_chance
 	var damage := 0

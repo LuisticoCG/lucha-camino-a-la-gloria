@@ -8,7 +8,10 @@ const MIN_HIT_CHANCE := 0.10
 const MAX_HIT_CHANCE := 0.98
 const AERIAL_CRASH_RATIO := 0.5
 const MAX_SUBMISSION_CHANCE := 0.9
-
+const BASE_COUNTER_CHANCE := 0.05
+const MAX_COUNTER_CHANCE := 0.35
+const COUNTER_DAMAGE_RATIO := 0.5
+const COUNTERABLE_TYPES := [MoveData.MoveType.GRAPPLE, MoveData.MoveType.POWER, MoveData.MoveType.SUBMISSION]
 
 static func calculate_damage(attacker: FighterData, defender: FighterData, move: MoveData) -> int:
 	# Fuerza: cada punto suma 1 % de daño (STR 30 => x1.30).
@@ -46,3 +49,15 @@ static func calculate_submission_chance(attacker: FighterData, defender: Fighter
 	var base_chance := pow(1.0 - defender_health_ratio, 2)
 	var modifier := (attacker.technique - defender.endurance) / 200.0
 	return clampf(base_chance + modifier, 0.0, MAX_SUBMISSION_CHANCE)
+
+static func can_be_countered(move: MoveData) -> bool:
+	return move.move_type in COUNTERABLE_TYPES
+
+
+static func calculate_counter_chance(attacker: FighterData, defender: FighterData) -> float:
+	var modifier := (defender.agility - attacker.technique) / 200.0
+	return clampf(BASE_COUNTER_CHANCE + modifier, 0.0, MAX_COUNTER_CHANCE)
+
+
+static func calculate_counter_damage(move: MoveData) -> int:
+	return maxi(MIN_DAMAGE, roundi(move.base_damage * COUNTER_DAMAGE_RATIO))
