@@ -65,6 +65,7 @@ func perform_move(move: MoveData) -> void:
 	if hit:
 		damage = CombatFormulas.calculate_damage(attacker.data, defender.data, move)
 		defender.take_damage(damage)
+		attacker.gain_momentum(CombatFormulas.calculate_momentum_gain(attacker.data, damage))
 
 		move_resolved.emit(attacker, move, hit, damage)
 	if not hit and move.move_type == MoveData.MoveType.AERIAL:
@@ -82,7 +83,16 @@ func perform_move(move: MoveData) -> void:
 			combat_ended.emit(attacker)
 			return
 	_end_turn()
-	
+func perform_finisher() -> void:
+	var attacker: Fighter = _get_active_fighter()
+	if not attacker.has_full_momentum():
+		push_warning("%s no tiene el momentum lleno" % attacker.data.fighter_name)
+		return
+	if not attacker.can_use(attacker.data.finisher):
+		push_warning("%s no tiene stamina para su remate" % attacker.data.fighter_name)
+		return
+	attacker.reset_momentum()
+	perform_move(attacker.data.finisher)	
 	
 
 func perform_pin() -> void:

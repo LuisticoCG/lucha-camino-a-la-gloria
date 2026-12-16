@@ -21,3 +21,9 @@ modulate = Color(0.105882354, 1, 1, 1)
 custom_minimum_size = Vector2(160, 8)
 layout_mode = 2
 show_percentage = false
+
+[node name="MomentumBar" type="ProgressBar" parent="." unique_id=1400665362]
+modulate = Color(0.85490197, 0.9372549, 0.07058824, 1)
+custom_minimum_size = Vector2(160, 8)
+layout_mode = 2
+show_percentage = false

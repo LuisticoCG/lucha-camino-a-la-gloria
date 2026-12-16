@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MoveData" format=3 uid="uid://dyyitdjrmrq4t"]
+
+[ext_resource type="Script" uid="uid://c5ccs6dev0ie" path="res://resource/move_data.gd" id="1_lk3ik"]
+
+[resource]
+script = ExtResource("1_lk3ik")
+move_name = "Finisher"
+move_type = 2
+base_damage = 30
+stamina_cost = 15
+metadata/_custom_type_script = "uid://c5ccs6dev0ie"

@@ -61,3 +61,7 @@ static func calculate_counter_chance(attacker: FighterData, defender: FighterDat
 
 static func calculate_counter_damage(move: MoveData) -> int:
 	return maxi(MIN_DAMAGE, roundi(move.base_damage * COUNTER_DAMAGE_RATIO))
+	
+static func calculate_momentum_gain(attacker: FighterData, damage: int) -> int:
+	# El carisma prende más al público.
+	return damage + roundi(attacker.charisma / 10.0)

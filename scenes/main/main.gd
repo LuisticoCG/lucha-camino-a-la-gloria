@@ -17,7 +17,7 @@ const STUDIO_NAME: String = "Luístico Game Studios"
 @onready var result_label: Label = $ResultLabel
 @onready var restart_button: Button = $RestartButton
 
-
+var finisher_button: Button
 var rival_ai: RivalAI = RivalAI.new()
 
 
@@ -41,10 +41,11 @@ func _ready() -> void:
 	combat.rest_performed.connect(_on_rest_performed)
 	combat.combat_ended.connect(_on_combat_ended)
 	_build_move_buttons()
-	combat.start_combat(player_fighter, rival_fighter)
+	
 	combat.move_crashed.connect(_on_move_crashed)
 	combat.submission_attempted.connect(_on_submission_attempted)
 	combat.move_countered.connect(_on_move_countered)
+	combat.start_combat(player_fighter, rival_fighter)
 
 
 func _build_move_buttons() -> void:
@@ -52,13 +53,15 @@ func _build_move_buttons() -> void:
 		_add_action_button(move.move_name, combat.perform_move.bind(move))
 	_add_action_button("Cubrir", combat.perform_pin)
 	_add_action_button("Descansar", combat.perform_rest)
+	finisher_button = _add_action_button("¡REMATE!", combat.perform_finisher)
 
 
-func _add_action_button(text: String, action: Callable) -> void:
+func _add_action_button(text: String, action: Callable) -> Button:
 	var button: Button = Button.new()
 	button.text = text
 	button.pressed.connect(action)
 	move_buttons.add_child(button)
+	return button
 
 
 func _set_buttons_enabled(enabled: bool) -> void:
@@ -68,7 +71,12 @@ func _set_buttons_enabled(enabled: bool) -> void:
 
 func _on_turn_started(fighter: Fighter) -> void:
 	var is_player_turn: bool = fighter == player_fighter
-	_set_buttons_enabled(is_player_turn)
+	
+	_set_buttons_enabled(fighter == player_fighter)
+	if fighter == player_fighter:
+		finisher_button.disabled = not player_fighter.has_full_momentum()
+	if fighter == player_fighter:
+		finisher_button.disabled = not player_fighter.has_full_momentum()
 	if not is_player_turn:
 		await get_tree().create_timer(0.8).timeout
 		if rival_ai.should_pin(player_fighter):

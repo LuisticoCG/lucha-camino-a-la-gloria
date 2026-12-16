@@ -6,6 +6,7 @@ extends Resource
 @export_range(1, 999) var max_health: int = 100
 @export_range(1, 999) var max_stamina: int = 100
 @export var moves: Array[MoveData] = []
+@export var finisher: MoveData
 
 @export_group("Attributes")
 @export_range(1, 100) var strength: int = 10

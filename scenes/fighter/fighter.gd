@@ -4,6 +4,11 @@ extends Node2D
 
 signal health_changed(current: int, maximum: int)   # NEW
 signal stamina_changed(current: int, maximum: int)  # NEW
+signal momentum_changed(current: int, maximum: int)
+
+const MAX_MOMENTUM := 100
+
+var momentum: int = 0
 
 var data: FighterData
 var current_health: int = 0
@@ -52,3 +57,19 @@ func get_status() -> String:
 		data.fighter_name, current_health, data.max_health,
 		current_stamina, data.max_stamina
 	]
+	
+func gain_momentum(amount: int) -> void:
+	if amount < 0:
+		push_warning("gain_momentum recibió un valor negativo")
+		return
+	momentum = clampi(momentum + amount, 0, MAX_MOMENTUM)
+	momentum_changed.emit(momentum, MAX_MOMENTUM)
+
+
+func reset_momentum() -> void:
+	momentum = 0
+	momentum_changed.emit(momentum, MAX_MOMENTUM)
+
+
+func has_full_momentum() -> bool:
+	return momentum >= MAX_MOMENTUM	
