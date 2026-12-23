@@ -8,6 +8,12 @@ extends Resource
 @export var moves: Array[MoveData] = []
 @export var finisher: MoveData
 
+@export_group("Alignment")
+## "tecnico" o "rudo". Cambia cómo reacciona el público.
+@export_enum("tecnico", "rudo") var alignment: String = "tecnico"
+@export_range(0.5, 2.0, 0.05) var damage_multiplier: float = 1.0
+@export_range(0.5, 2.0, 0.05) var momentum_multiplier: float = 1.0
+
 @export_group("Attributes")
 @export_range(1, 100) var strength: int = 10
 @export_range(1, 100) var technique: int = 10

@@ -6,6 +6,7 @@ var _continue_button: Button
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	AudioManager.play_music("menu")
 
 	var arena := ArenaView.new()
 	arena.arena_id = "metropoli"
@@ -53,7 +54,7 @@ func _ready() -> void:
 		menu.add_child(b)
 	_continue_button.disabled = not GameState.has_save()
 
-	var studio := UITheme.label("Luístico Game Studios · 2026", UITheme.FONT_SMALL, UITheme.MUTED, HORIZONTAL_ALIGNMENT_CENTER)
+	var studio := UITheme.label("Luístico Game Studios · 2026   ·   M: silenciar", UITheme.FONT_SMALL, UITheme.MUTED, HORIZONTAL_ALIGNMENT_CENTER)
 	studio.position = Vector2(0, 336)
 	studio.size = Vector2(640, 16)
 	add_child(studio)

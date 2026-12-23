@@ -4,6 +4,8 @@ extends Control
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	AudioManager.play_music("victory")
+	AudioManager.play_sfx("cheer", 0.0)
 	var arena := ArenaView.new()
 	arena.arena_id = "metropoli"
 	add_child(arena)

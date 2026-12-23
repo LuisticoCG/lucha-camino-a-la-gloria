@@ -15,13 +15,15 @@ gimnasio del barrio hasta la **Arena Metrópoli** y recuperar la corona en el Ca
 
 ## Qué incluye
 
-- **Creación de personaje:** nombre, estilo (Aéreo, Técnico o Rudo), colores de máscara y traje, y reparto de puntos.
+- **Creación de personaje:** nombre, estilo de combate (Aéreo, Técnico o Brawler), bando (Técnico o Rudo), colores de máscara y traje, y reparto de puntos.
+- **Bandos:** los técnicos tienen a la afición de su lado (+25 % de momentum); los rudos juegan sucio (+10 % de daño). El público aplaude o abuchea según tu bando.
 - **Modo carrera** de 12 luchas en 5 arenas, cada una con su historia previa.
 - **12 rivales originales** inspirados en arquetipos clásicos de la lucha libre (el galán, el enmascarado de las alas, el vampiro, el profeta, el médico plateado…).
 - **5 arenas con ambiente propio:** Gimnasio Don Chuy, Estacionamiento Plaza Las Palmas, Arena del Puerto, Coliseo de la Ciudad y Arena Metrópoli.
 - **Combate por turnos** con atributos, tipos de movimiento, aéreos arriesgados, rendiciones, reversiones, momentum y remate.
 - **Entrenamiento:** cada victoria da puntos para mejorar atributos, y suben la salud y la stamina.
 - **Guardado y carga** automáticos en JSON.
+- **Música y sonidos originales** estilo chiptune, con trompetas en terceras como el mariachi: tema de menú, tema de combate, fanfarria de victoria, campana, golpes, conteo y público. Se generan con `tools/generate_audio.py`.
 - **Arte 100 % por código:** luchadores, máscaras, público animado, papel picado, luces y cinturón se dibujan con `_draw()`, sin imágenes externas.
 
 | Creación de personaje | Carrera |
@@ -44,13 +46,14 @@ gimnasio del barrio hasta la **Arena Metrópoli** y recuperar la corona en el Ca
 6. **Descansar** recupera stamina. Los aéreos que fallan te dañan a ti.
 7. Después de cada victoria, **Entrenar** reparte tus puntos nuevos.
 
-Pasa el mouse sobre un botón para ver daño, costo y precisión.
+Pasa el mouse sobre un botón para ver daño, costo y precisión. Presiona **M** para silenciar el audio.
 
 ## Arquitectura
 
 ```
 scripts/
   autoload/game_state.gd   Estado global de la partida y guardado JSON (autoload)
+  autoload/audio_manager.gd  Música y efectos de sonido (autoload)
   data/move_library.gd     Catálogo de movimientos
   data/roster.gd           Estilos del jugador y los 12 rivales
   data/career.gd           Arenas, orden de la carrera e historia
@@ -63,6 +66,8 @@ scenes/
   main/                    Escena de combate
   ui/                      Título, creación, carrera, final y HUD
 tools/balance_sim.gd       Simulador de balance de la carrera
+tools/generate_audio.py    Sintetizador de la música y los efectos (Python + numpy)
+assets/audio/              Música y efectos generados
 ```
 
 Decisiones clave:
@@ -91,6 +96,7 @@ La curva apunta a ~80-90 % al inicio y ~50-65 % en el campeonato (la IA juega pe
 
 ## Historial de versiones
 
+- **v1.1:** bandos técnico y rudo separados del estilo de combate, música y efectos de sonido.
 - **v1.0:** modo carrera completo, creación de personaje, guardado, 12 rivales, 5 arenas y arte por código.
 - **v0.2.0:** combate completo (atributos, tipos de movimiento, rendiciones, reversiones, momentum y remate).
 - **v0.1.0:** MVP de combate por turnos.

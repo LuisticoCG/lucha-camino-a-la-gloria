@@ -20,7 +20,7 @@ static func calculate_damage(attacker: FighterData, defender: FighterData, move:
 	var attack_multiplier := 1.0 + offense / 100.0
 	# Durabilidad: cada punto quita 0.5 % (DUR 100 => x0.50).
 	var defense_multiplier := 1.0 - defender.durability / 200.0
-	var damage := move.base_damage * attack_multiplier * defense_multiplier
+	var damage := move.base_damage * attack_multiplier * defense_multiplier * attacker.damage_multiplier
 	return maxi(MIN_DAMAGE, roundi(damage))
 
 
@@ -66,4 +66,4 @@ static func calculate_counter_damage(move: MoveData) -> int:
 static func calculate_momentum_gain(attacker: FighterData, damage: int) -> int:
 	# El carisma prende más al público.
 	
-	return roundi((damage + attacker.charisma / 10.0) * MOMENTUM_GAIN_MULTIPLIER)
+	return roundi((damage + attacker.charisma / 10.0) * MOMENTUM_GAIN_MULTIPLIER * attacker.momentum_multiplier)

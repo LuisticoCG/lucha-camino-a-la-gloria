@@ -10,6 +10,7 @@ var _fight_button: Button
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	AudioManager.play_music("menu")
 	if not GameState.has_game:
 		GameState.go_to(GameState.TITLE_SCENE)
 		return
@@ -54,10 +55,10 @@ func _ready() -> void:
 	rival.scale = Vector2(-1.3, 1.3)
 	add_child(rival)
 
-	var player_name := _name_tag(GameState.player_name, Vector2(110, 72))
-	add_child(player_name)
-	var rival_name := _name_tag(str(rival_info["name"]), Vector2(350, 72))
-	add_child(rival_name)
+	add_child(_name_tag(GameState.player_name, Vector2(110, 66)))
+	add_child(_alignment_tag(GameState.alignment, Vector2(110, 84)))
+	add_child(_name_tag(str(rival_info["name"]), Vector2(350, 66)))
+	add_child(_alignment_tag(str(rival_info["alignment"]), Vector2(350, 84)))
 	var vs := UITheme.label("VS", 30, UITheme.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_CENTER)
 	vs.add_theme_color_override("font_outline_color", Color.BLACK)
 	vs.add_theme_constant_override("outline_size", 8)
@@ -113,6 +114,15 @@ func _name_tag(text: String, pos: Vector2) -> Label:
 	l.add_theme_constant_override("outline_size", 5)
 	l.position = pos
 	l.size = Vector2(180, 18)
+	return l
+
+
+func _alignment_tag(alignment: String, pos: Vector2) -> Label:
+	var l := UITheme.label(Roster.alignment_label(alignment).to_upper(), UITheme.FONT_SMALL, Roster.alignment_color(alignment), HORIZONTAL_ALIGNMENT_CENTER)
+	l.add_theme_color_override("font_outline_color", Color.BLACK)
+	l.add_theme_constant_override("outline_size", 4)
+	l.position = pos
+	l.size = Vector2(180, 14)
 	return l
 
 

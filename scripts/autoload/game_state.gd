@@ -13,6 +13,7 @@ const ENDING_SCENE := "res://scenes/ui/ending_screen.tscn"
 
 var player_name: String = "Último Rey"
 var style: String = "aereo"
+var alignment: String = "tecnico"
 var colors: Dictionary = Roster.DEFAULT_COLORS.duplicate()
 var attributes: Dictionary = {}
 var max_health: int = 100
@@ -30,9 +31,10 @@ func _ready() -> void:
 	get_tree().root.theme = UITheme.build()
 
 
-func new_game(new_name: String, new_style: String, new_colors: Dictionary, new_attributes: Dictionary) -> void:
+func new_game(new_name: String, new_style: String, new_colors: Dictionary, new_attributes: Dictionary, new_alignment: String = "tecnico") -> void:
 	player_name = new_name.strip_edges() if not new_name.strip_edges().is_empty() else "Último Rey"
 	style = new_style
+	alignment = new_alignment
 	colors = new_colors.duplicate()
 	attributes = new_attributes.duplicate()
 	max_health = 100
@@ -55,6 +57,7 @@ func build_player_data() -> FighterData:
 		data.set(key, attributes[key])
 	data.moves = MoveLibrary.build_list(Roster.STYLES[style]["moves"])
 	data.finisher = Roster.build_player_finisher(style)
+	Roster.apply_alignment(data, alignment)
 	return data
 
 
@@ -119,6 +122,7 @@ func save_game() -> void:
 		"version": SAVE_VERSION,
 		"player_name": player_name,
 		"style": style,
+		"alignment": alignment,
 		"colors": colors,
 		"attributes": attributes,
 		"max_health": max_health,
@@ -146,8 +150,13 @@ func load_game() -> bool:
 	var data: Dictionary = parsed
 	player_name = str(data.get("player_name", "Último Rey"))
 	style = str(data.get("style", "aereo"))
+	if style == "rudo":
+		style = "brawler"
 	if not Roster.STYLES.has(style):
 		style = "aereo"
+	alignment = str(data.get("alignment", "tecnico"))
+	if not Roster.ALIGNMENTS.has(alignment):
+		alignment = "tecnico"
 	colors = Roster.DEFAULT_COLORS.duplicate()
 	var saved_colors: Dictionary = data.get("colors", {})
 	for key in colors:

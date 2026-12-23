@@ -58,6 +58,8 @@ func _ready() -> void:
 
 	player_hud.bind_fighter(player_fighter)
 	rival_hud.bind_fighter(rival_fighter)
+	player_hud.name_label.text += "  ·  %s" % Roster.alignment_label(player_data.alignment)
+	rival_hud.name_label.text = "%s  ·  %s" % [Roster.alignment_label(rival_data.alignment), rival_data.fighter_name]
 	rival_hud.alignment = BoxContainer.ALIGNMENT_BEGIN
 	rival_hud.name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
@@ -73,7 +75,11 @@ func _ready() -> void:
 
 	log_label.text = "¡Bienvenidos a %s!" % Career.get_arena(arena.arena_id)["name"]
 	_set_buttons_enabled(false)
+	AudioManager.stop_music()
+	AudioManager.play_sfx("cheer", 0.0, -4.0)
 	await _show_banner("%s  vs  %s" % [player_data.fighter_name.to_upper(), rival_data.fighter_name.to_upper()], 1.6)
+	AudioManager.play_sfx("bell", 0.0)
+	AudioManager.play_music("combat")
 	combat.start_combat(player_fighter, rival_fighter)
 
 
@@ -156,14 +162,20 @@ func _on_move_resolved(attacker: Fighter, move: MoveData, hit: bool, damage: int
 	var defender := _other(attacker)
 	var is_finisher := move == attacker.data.finisher
 	attacker.play_attack(defender, move)
+	AudioManager.play_sfx("swing")
 	if is_finisher:
 		stats["remates"] += 1
+		AudioManager.play_sfx("finisher", 0.0)
 		_show_banner("¡%s!" % move.move_name.to_upper(), 1.0)
 	if hit:
 		log_label.text = "%s aplica %s... ¡conecta! (%d de daño)" % [attacker.data.fighter_name, move.move_name, damage]
 		await get_tree().create_timer(0.3).timeout
 		defender.play_hit()
 		defender.show_popup("-%d" % damage, Color("#ff5a4f") if not is_finisher else UITheme.GOLD_LIGHT)
+		var heavy := is_finisher or move.move_type == MoveData.MoveType.POWER or damage >= 18
+		AudioManager.play_sfx("heavy_hit" if heavy else "hit")
+		if is_finisher or randf() < 0.25:
+			_crowd_reacts(attacker)
 	else:
 		log_label.text = "%s intenta %s... ¡falla!" % [attacker.data.fighter_name, move.move_name]
 		await get_tree().create_timer(0.3).timeout
@@ -173,6 +185,7 @@ func _on_move_resolved(attacker: Fighter, move: MoveData, hit: bool, damage: int
 func _on_move_crashed(attacker: Fighter, damage: int) -> void:
 	log_label.text += " ¡Se estrella contra la lona! (%d)" % damage
 	await get_tree().create_timer(0.45).timeout
+	AudioManager.play_sfx("crash")
 	attacker.play_crash()
 	attacker.show_popup("-%d" % damage, Color("#ff5a4f"))
 
@@ -185,11 +198,17 @@ func _on_pin_attempted(attacker: Fighter, count: int) -> void:
 	var ending: String = "¡SE ACABÓ!" if count == 3 else "¡se levanta!"
 	log_label.text = "%s cubre... %s%s" % [attacker.data.fighter_name, counting, ending]
 	defender.show_popup("%d" % count, UITheme.WHITE if count < 3 else UITheme.GOLD_LIGHT)
+	for i in count:
+		AudioManager.play_sfx("count", 0.02)
+		await get_tree().create_timer(0.4).timeout
+	if count < 3:
+		AudioManager.play_sfx("cheer", 0.05, -6.0)
 
 
 func _on_rest_performed(fighter: Fighter, amount: int) -> void:
 	log_label.text = "%s toma aire y recupera %d de stamina." % [fighter.data.fighter_name, amount]
 	fighter.play_rest()
+	AudioManager.play_sfx("rest")
 	fighter.show_popup("+%d STA" % amount, Color("#2fb7d8"))
 
 
@@ -205,7 +224,10 @@ func _on_move_countered(attacker: Fighter, defender: Fighter, move: MoveData, da
 	stats["reversiones"] += 1
 	log_label.text = "%s intenta %s... ¡%s lo revierte! (%d de daño)" % [attacker.data.fighter_name, move.move_name, defender.data.fighter_name, damage]
 	defender.play_attack(attacker, move)
+	AudioManager.play_sfx("swing")
 	await get_tree().create_timer(0.3).timeout
+	AudioManager.play_sfx("hit")
+	_crowd_reacts(defender)
 	attacker.play_hit()
 	attacker.show_popup("¡REVERSIÓN! -%d" % damage, Color("#ff5a4f"))
 
@@ -217,6 +239,10 @@ func _on_combat_ended(winner: Fighter) -> void:
 	_set_buttons_enabled(false)
 	var player_won := winner == player_fighter
 	await get_tree().create_timer(0.8).timeout
+	AudioManager.stop_music()
+	AudioManager.play_sfx("bell", 0.0)
+	AudioManager.play_music("victory" if player_won else "defeat")
+	_crowd_reacts(winner)
 	_other(winner).play_down()
 	winner.play_victory()
 
@@ -247,6 +273,14 @@ func _on_combat_ended(winner: Fighter) -> void:
 	await get_tree().create_timer(0.8).timeout
 	result_panel.show()
 	(result_buttons.get_child(0) as Button).grab_focus()
+
+
+## Los técnicos se llevan aplausos; los rudos, abucheos.
+func _crowd_reacts(fighter: Fighter) -> void:
+	if fighter.data.alignment == "rudo":
+		AudioManager.play_sfx("boo", 0.05, -3.0)
+	else:
+		AudioManager.play_sfx("cheer", 0.05, -3.0)
 
 
 func _on_restart_pressed() -> void:

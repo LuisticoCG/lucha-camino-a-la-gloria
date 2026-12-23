@@ -4,6 +4,9 @@ extends Control
 const COLOR_SLOTS := {"main": "Base", "accent": "Detalles", "lines": "Líneas"}
 
 var _style: String = "aereo"
+var _alignment: String = "tecnico"
+var _alignment_buttons: Dictionary = {}
+var _alignment_description: Label
 var _colors: Dictionary = Roster.DEFAULT_COLORS.duplicate()
 var _attributes: Dictionary = {}
 var _points: int = Roster.STARTING_POINTS
@@ -19,6 +22,7 @@ var _points_label: Label
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	AudioManager.play_music("menu")
 	var arena := ArenaView.new()
 	arena.arena_id = "gym"
 	arena.dim = 0.55
@@ -35,11 +39,11 @@ func _ready() -> void:
 	add_child(_preview)
 
 	var panel := PanelContainer.new()
-	panel.position = Vector2(222, 40)
-	panel.size = Vector2(408, 312)
+	panel.position = Vector2(222, 34)
+	panel.size = Vector2(408, 320)
 	add_child(panel)
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 4)
+	box.add_theme_constant_override("separation", 3)
 	panel.add_child(box)
 
 	# Nombre.
@@ -64,8 +68,23 @@ func _ready() -> void:
 	box.add_child(style_row)
 	_style_description = UITheme.label("", UITheme.FONT_SMALL, UITheme.MUTED)
 	_style_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_style_description.custom_minimum_size = Vector2(390, 26)
+	_style_description.custom_minimum_size = Vector2(390, 0)
 	box.add_child(_style_description)
+
+	# Bando.
+	var alignment_row := HBoxContainer.new()
+	alignment_row.add_child(_caption("Bando"))
+	for id in Roster.ALIGNMENTS:
+		var b := UITheme.button(Roster.ALIGNMENTS[id]["label"], _select_alignment.bind(id))
+		b.toggle_mode = true
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_alignment_buttons[id] = b
+		alignment_row.add_child(b)
+	box.add_child(alignment_row)
+	_alignment_description = UITheme.label("", UITheme.FONT_SMALL, UITheme.MUTED)
+	_alignment_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_alignment_description.custom_minimum_size = Vector2(390, 0)
+	box.add_child(_alignment_description)
 
 	# Colores.
 	for slot in COLOR_SLOTS:
@@ -109,6 +128,7 @@ func _ready() -> void:
 	add_child(back)
 
 	_select_style("aereo")
+	_select_alignment("tecnico")
 	_refresh_swatches()
 	_name_edit.grab_focus()
 
@@ -147,6 +167,13 @@ func _select_style(id: String) -> void:
 		_style_buttons[key].button_pressed = key == id
 	_style_description.text = Roster.STYLES[id]["description"]
 	_refresh()
+
+
+func _select_alignment(id: String) -> void:
+	_alignment = id
+	for key in _alignment_buttons:
+		_alignment_buttons[key].button_pressed = key == id
+	_alignment_description.text = Roster.ALIGNMENTS[id]["description"]
 
 
 func _select_color(slot: String, hex: String) -> void:
@@ -188,5 +215,5 @@ func _refresh_swatches() -> void:
 
 
 func _on_start_pressed() -> void:
-	GameState.new_game(_name_edit.text, _style, _colors, _attributes)
+	GameState.new_game(_name_edit.text, _style, _colors, _attributes, _alignment)
 	GameState.go_to(GameState.HUB_SCENE)

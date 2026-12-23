@@ -10,7 +10,7 @@ const FIGHTER_SCENE := preload("res://scenes/fighter/fighter.tscn")
 const TRAINING_FOCUS := {
 	"aereo": ["agility", "technique", "endurance", "charisma"],
 	"tecnico": ["technique", "endurance", "agility", "durability"],
-	"rudo": ["strength", "durability", "endurance", "technique"],
+	"brawler": ["strength", "durability", "endurance", "technique"],
 }
 
 
@@ -52,6 +52,7 @@ func _player(style: String, attributes: Dictionary, hp: int, sta: int) -> Fighte
 		data.set(key, attributes[key])
 	data.moves = MoveLibrary.build_list(Roster.STYLES[style]["moves"])
 	data.finisher = Roster.build_player_finisher(style)
+	Roster.apply_alignment(data, "tecnico")
 	return data
 
 
