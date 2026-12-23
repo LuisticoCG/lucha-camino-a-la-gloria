@@ -3,7 +3,9 @@
 RPG de lucha libre por turnos con modo carrera, en pixel art 2D y con identidad mexicana.
 Desarrollado por **Luístico Game Studios** con Godot 4 y GDScript.
 
-> Estado: **v1.0**, carrera completa jugable de principio a fin.
+🎮 **[¡Juégalo en tu navegador!](https://luisticocg.itch.io/lucha-libre-camino-a-la-gloria)**
+
+> Estado: **v1.1**, carrera completa jugable de principio a fin.
 
 ![Pantalla de título](docs/screenshots/titulo.png)
 
