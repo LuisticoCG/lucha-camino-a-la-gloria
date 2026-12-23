@@ -23,7 +23,7 @@ const REST_BASE_RECOVERY: int = 20
 
 
 func perform_rest() -> void:
-	if is_over:
+	if is_over or player == null:
 		return
 	var fighter: Fighter = _get_active_fighter()
 	var amount: int = REST_BASE_RECOVERY + int(fighter.data.endurance / 2.0)
@@ -42,7 +42,7 @@ func start_combat(player_fighter: Fighter, rival_fighter: Fighter) -> void:
 
 
 func perform_move(move: MoveData) -> void:
-	if is_over:
+	if is_over or player == null:
 		return
 	var attacker: Fighter = _get_active_fighter()
 	var defender: Fighter = _get_inactive_fighter()
@@ -66,8 +66,7 @@ func perform_move(move: MoveData) -> void:
 		damage = CombatFormulas.calculate_damage(attacker.data, defender.data, move)
 		defender.take_damage(damage)
 		attacker.gain_momentum(CombatFormulas.calculate_momentum_gain(attacker.data, damage))
-
-		move_resolved.emit(attacker, move, hit, damage)
+	move_resolved.emit(attacker, move, hit, damage)
 	if not hit and move.move_type == MoveData.MoveType.AERIAL:
 		var crash := CombatFormulas.calculate_crash_damage(move)
 		attacker.take_damage(crash)
@@ -84,6 +83,8 @@ func perform_move(move: MoveData) -> void:
 			return
 	_end_turn()
 func perform_finisher() -> void:
+	if is_over or player == null:
+		return
 	var attacker: Fighter = _get_active_fighter()
 	if not attacker.has_full_momentum():
 		push_warning("%s no tiene el momentum lleno" % attacker.data.fighter_name)
@@ -96,7 +97,7 @@ func perform_finisher() -> void:
 	
 
 func perform_pin() -> void:
-	if is_over:
+	if is_over or player == null:
 		return
 	var attacker: Fighter = _get_active_fighter()
 	var defender: Fighter = _get_inactive_fighter()

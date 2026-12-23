@@ -7,6 +7,25 @@ extends VBoxContainer
 @onready var stamina_bar: ProgressBar = $StaminaBar
 @onready var momentum_bar: ProgressBar = $MomentumBar
 
+var _momentum_full: bool = false
+
+
+func _ready() -> void:
+	UITheme.bar_color(health_bar, Color("#2fbf4f"))
+	UITheme.bar_color(stamina_bar, Color("#2fb7d8"))
+	UITheme.bar_color(momentum_bar, UITheme.GOLD)
+	health_bar.tooltip_text = "Salud"
+	stamina_bar.tooltip_text = "Stamina: cada movimiento la gasta"
+	momentum_bar.tooltip_text = "Momentum: llénalo para usar tu REMATE"
+
+
+func _process(_delta: float) -> void:
+	# El momentum lleno parpadea para avisar que ya puedes rematar.
+	if _momentum_full:
+		momentum_bar.modulate = Color.WHITE.lerp(Color(2, 2, 1.2), 0.5 + 0.5 * sin(Time.get_ticks_msec() / 120.0))
+	else:
+		momentum_bar.modulate = Color.WHITE
+
 
 
 func bind_fighter(fighter: Fighter) -> void:
@@ -24,7 +43,10 @@ func bind_fighter(fighter: Fighter) -> void:
 
 func _on_health_changed(current: int, maximum: int) -> void:
 	health_bar.max_value = maximum
-	health_bar.value = current
+	var tween := create_tween()
+	tween.tween_property(health_bar, "value", float(current), 0.3)
+	var ratio := float(current) / maximum
+	UITheme.bar_color(health_bar, Color("#2fbf4f") if ratio > 0.5 else (Color("#e8b02a") if ratio > 0.25 else Color("#d8342a")))
 
 
 func _on_stamina_changed(current: int, maximum: int) -> void:
@@ -33,3 +55,4 @@ func _on_stamina_changed(current: int, maximum: int) -> void:
 func _on_momentum_changed(current: int, maximum: int) -> void:
 	momentum_bar.max_value = maximum
 	momentum_bar.value = current
+	_momentum_full = current >= maximum

@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://d3207ocseu3rq"]
 
 [ext_resource type="Script" uid="uid://oi0tybvrunmk" path="res://scenes/fighter/fighter.gd" id="1_s7o8r"]
+[ext_resource type="Script" path="res://scripts/visual/wrestler_sprite.gd" id="2_sprite"]
 
 [node name="Fighter" type="Node2D" unique_id=277699438]
 script = ExtResource("1_s7o8r")
 
-[node name="Body" type="ColorRect" parent="." unique_id=1534796158]
-offset_left = -16.0
-offset_top = -64.0
-offset_right = 16.0
-color = Color(0.9992637, 0.9691128, 0.98022753, 1)
+[node name="Sprite" type="Node2D" parent="."]
+script = ExtResource("2_sprite")
